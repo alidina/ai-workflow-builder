@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Workflow Builder helps non-technical professionals turn repetitive workplace tasks into safe AI-supported workflows.">
+  <title>AI Workflow Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow">Free browser-based tool</p>
+        <h1>AI Workflow Builder</h1>
+        <p class="lead">Turn repetitive workplace tasks into structured, safe AI-supported workflows.</p>
+      </div>
+      <div class="privacy-note" aria-label="Privacy note">
+        <strong>Privacy-friendly:</strong> this educational tool runs entirely in your browser. It does not use an AI API, send data, store data, or include tracking.
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-card" aria-labelledby="intro-title">
+      <h2 id="intro-title">From one-off prompts to repeatable workflows</h2>
+      <p>Many people use AI for one-off tasks. The bigger opportunity is turning repeated manual work into structured workflows where AI supports drafting, summarising, checking and organising information while people stay responsible for judgement, approval and safe use of data.</p>
+    </section>
+
+    <section class="tool-layout" aria-label="AI workflow planning tool">
+      <form id="workflow-form" class="card form-card" novalidate>
+        <div class="section-heading">
+          <p class="eyebrow">Step 1</p>
+          <h2>Describe your task</h2>
+        </div>
+
+        <div class="form-group">
+          <label for="task">What repetitive workplace task do you want to improve? <span aria-hidden="true">*</span></label>
+          <textarea id="task" name="task" rows="4" required placeholder="Example: preparing a weekly status report from project updates"></textarea>
+          <p class="error-message" id="task-error" role="alert"></p>
+        </div>
+
+        <div class="grid two">
+          <div class="form-group">
+            <label for="frequency">How often do you do this task?</label>
+            <select id="frequency" name="frequency">
+              <option>Daily</option>
+              <option>Weekly</option>
+              <option>Monthly</option>
+              <option>Occasionally</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="role">What is your role or team?</label>
+            <select id="role" name="role">
+              <option>Operations</option>
+              <option>HR</option>
+              <option>Sales</option>
+              <option>Marketing</option>
+              <option>Finance</option>
+              <option>Customer Support</option>
+              <option>Learning and Development</option>
+              <option>Project Management</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tools">What tools are currently involved?</label>
+          <input id="tools" name="tools" type="text" placeholder="Example: Excel, Outlook, Teams, Google Sheets, CRM">
+        </div>
+
+        <div class="form-group">
+          <label for="inputData">What type of input data or information is used?</label>
+          <input id="inputData" name="inputData" type="text" placeholder="Example: spreadsheet data, emails, meeting notes, reports">
+        </div>
+
+        <div class="form-group">
+          <label for="output">What output do you need?</label>
+          <input id="output" name="output" type="text" placeholder="Example: email summary, report, dashboard update, checklist">
+        </div>
+
+        <div class="form-group">
+          <label for="painPoint">What is the most painful or time-consuming part?</label>
+          <textarea id="painPoint" name="painPoint" rows="3" placeholder="Example: finding the important updates and rewriting them clearly"></textarea>
+        </div>
+
+        <div class="grid two">
+          <div class="form-group">
+            <label for="dataRisk">Does the task involve confidential, personal or sensitive data?</label>
+            <select id="dataRisk" name="dataRisk">
+              <option>No or low risk</option>
+              <option>Some internal business data</option>
+              <option>Personal/customer/confidential data</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="approval">Does a human need to approve the final output?</label>
+            <select id="approval" name="approval">
+              <option>Yes</option>
+              <option>No</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="button primary">Generate My AI Workflow Plan</button>
+          <button type="button" id="reset-button" class="button secondary">Reset</button>
+        </div>
+      </form>
+
+      <section id="results" class="card results-card hidden" aria-live="polite" aria-labelledby="results-title">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2 id="results-title">Your AI workflow plan</h2>
+          </div>
+          <button type="button" id="print-button" class="button secondary">Print / Save PDF</button>
+        </div>
+        <div id="results-content"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>AI Workflow Builder is an educational planning tool. It supports workflow thinking, but AI outputs should always be reviewed by a person before use.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

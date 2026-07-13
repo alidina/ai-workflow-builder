@@ -1,0 +1,868 @@
+<div id="ai-workflow-builder">
+  <style>
+    #ai-workflow-builder {
+      --awb-bg: #f5f7fa;
+      --awb-surface: #ffffff;
+      --awb-soft: #eef3f8;
+      --awb-text: #1d2733;
+      --awb-muted: #5d6b7a;
+      --awb-border: #d9e1ea;
+      --awb-accent: #1f6f8b;
+      --awb-accent-dark: #185a71;
+      --awb-warning: #8a4b12;
+      --awb-warning-bg: #fff3df;
+      --awb-success: #247451;
+      color: var(--awb-text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    #ai-workflow-builder * {
+      box-sizing: border-box;
+    }
+
+    #ai-workflow-builder .awb-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      background: var(--awb-bg);
+    }
+
+    #ai-workflow-builder .awb-header {
+      padding: 40px 24px 30px;
+      border-radius: 8px;
+      background: #173242;
+      color: #ffffff;
+    }
+
+    #ai-workflow-builder .awb-header-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    #ai-workflow-builder .awb-eyebrow {
+      margin: 0 0 8px;
+      color: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    #ai-workflow-builder h2,
+    #ai-workflow-builder h3,
+    #ai-workflow-builder h4 {
+      margin: 0;
+      line-height: 1.2;
+      color: inherit;
+    }
+
+    #ai-workflow-builder h2 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+    }
+
+    #ai-workflow-builder h3 {
+      font-size: 1.35rem;
+    }
+
+    #ai-workflow-builder h4 {
+      font-size: 1rem;
+    }
+
+    #ai-workflow-builder p {
+      margin: 0;
+    }
+
+    #ai-workflow-builder .awb-lead {
+      max-width: 700px;
+      margin-top: 14px;
+      color: #dce8ef;
+      font-size: 1.12rem;
+    }
+
+    #ai-workflow-builder .awb-privacy-note {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f2f8fb;
+    }
+
+    #ai-workflow-builder .awb-main {
+      padding: 24px 0 36px;
+    }
+
+    #ai-workflow-builder .awb-intro,
+    #ai-workflow-builder .awb-card {
+      border: 1px solid var(--awb-border);
+      border-radius: 8px;
+      background: var(--awb-surface);
+      box-shadow: 0 18px 45px rgba(30, 45, 62, 0.08);
+    }
+
+    #ai-workflow-builder .awb-intro {
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    #ai-workflow-builder .awb-intro p {
+      margin-top: 10px;
+      color: var(--awb-muted);
+    }
+
+    #ai-workflow-builder .awb-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(380px, 1.05fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    #ai-workflow-builder .awb-card {
+      padding: 24px;
+    }
+
+    #ai-workflow-builder .awb-section-heading {
+      margin-bottom: 20px;
+    }
+
+    #ai-workflow-builder .awb-section-heading .awb-eyebrow,
+    #ai-workflow-builder .awb-results-header .awb-eyebrow {
+      color: var(--awb-accent);
+    }
+
+    #ai-workflow-builder .awb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    #ai-workflow-builder .awb-form-group {
+      margin-bottom: 16px;
+    }
+
+    #ai-workflow-builder label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--awb-text);
+      font-weight: 700;
+    }
+
+    #ai-workflow-builder input,
+    #ai-workflow-builder select,
+    #ai-workflow-builder textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid #bdc9d5;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--awb-text);
+      font: inherit;
+    }
+
+    #ai-workflow-builder textarea {
+      resize: vertical;
+    }
+
+    #ai-workflow-builder input:focus,
+    #ai-workflow-builder select:focus,
+    #ai-workflow-builder textarea:focus,
+    #ai-workflow-builder button:focus {
+      outline: 3px solid rgba(31, 111, 139, 0.28);
+      outline-offset: 2px;
+    }
+
+    #ai-workflow-builder .awb-error {
+      min-height: 1.3em;
+      margin-top: 6px;
+      color: #a22a2a;
+      font-weight: 700;
+    }
+
+    #ai-workflow-builder .awb-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    #ai-workflow-builder button.awb-button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    #ai-workflow-builder .awb-button-primary {
+      background: var(--awb-accent);
+      color: #ffffff;
+    }
+
+    #ai-workflow-builder .awb-button-primary:hover {
+      background: var(--awb-accent-dark);
+    }
+
+    #ai-workflow-builder .awb-button-secondary {
+      border-color: var(--awb-border);
+      background: #ffffff;
+      color: var(--awb-text);
+    }
+
+    #ai-workflow-builder .awb-button-secondary:hover {
+      background: var(--awb-soft);
+    }
+
+    #ai-workflow-builder .awb-hidden {
+      display: none;
+    }
+
+    #ai-workflow-builder .awb-results-header {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    #ai-workflow-builder .awb-result-section {
+      padding: 18px 0;
+      border-top: 1px solid var(--awb-border);
+    }
+
+    #ai-workflow-builder .awb-result-section:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    #ai-workflow-builder .awb-result-section p,
+    #ai-workflow-builder .awb-result-section li {
+      color: var(--awb-muted);
+    }
+
+    #ai-workflow-builder .awb-result-section ul,
+    #ai-workflow-builder .awb-result-section ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    #ai-workflow-builder .awb-score {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--awb-soft);
+      color: var(--awb-text);
+      font-weight: 700;
+    }
+
+    #ai-workflow-builder .awb-warning {
+      padding: 12px;
+      border: 1px solid #edc98f;
+      border-radius: 6px;
+      background: var(--awb-warning-bg);
+      color: var(--awb-warning);
+    }
+
+    #ai-workflow-builder .awb-prompt-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    #ai-workflow-builder .awb-prompt-card {
+      padding: 14px;
+      border: 1px solid var(--awb-border);
+      border-radius: 6px;
+      background: #fbfcfd;
+    }
+
+    #ai-workflow-builder .awb-prompt-card p {
+      margin-bottom: 10px;
+    }
+
+    #ai-workflow-builder .awb-copy-status {
+      margin-left: 8px;
+      color: var(--awb-success);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    #ai-workflow-builder .awb-stage {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    #ai-workflow-builder .awb-stage-number {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--awb-accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    #ai-workflow-builder .awb-footer {
+      padding: 18px 0 0;
+      color: var(--awb-muted);
+    }
+
+    @media (max-width: 900px) {
+      #ai-workflow-builder .awb-header-grid,
+      #ai-workflow-builder .awb-layout,
+      #ai-workflow-builder .awb-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #ai-workflow-builder .awb-shell {
+        padding: 0 10px;
+      }
+
+      #ai-workflow-builder .awb-header,
+      #ai-workflow-builder .awb-intro,
+      #ai-workflow-builder .awb-card {
+        padding: 18px;
+      }
+
+      #ai-workflow-builder .awb-results-header {
+        display: block;
+      }
+
+      #ai-workflow-builder .awb-results-header .awb-button,
+      #ai-workflow-builder .awb-buttons .awb-button {
+        width: 100%;
+        margin-top: 12px;
+      }
+    }
+
+    @media print {
+      #ai-workflow-builder .awb-header,
+      #ai-workflow-builder .awb-intro,
+      #ai-workflow-builder .awb-form-card,
+      #ai-workflow-builder .awb-footer,
+      #ai-workflow-builder .awb-print,
+      #ai-workflow-builder .awb-copy,
+      #ai-workflow-builder .awb-copy-status {
+        display: none !important;
+      }
+
+      #ai-workflow-builder .awb-shell,
+      #ai-workflow-builder .awb-layout {
+        display: block;
+        max-width: none;
+        padding: 0;
+        background: #ffffff;
+      }
+
+      #ai-workflow-builder .awb-card {
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+
+  <div class="awb-shell">
+    <header class="awb-header">
+      <div class="awb-header-grid">
+        <div>
+          <p class="awb-eyebrow">Free browser-based tool</p>
+          <h2>AI Workflow Builder</h2>
+          <p class="awb-lead">Turn repetitive workplace tasks into structured, safe AI-supported workflows.</p>
+        </div>
+        <div class="awb-privacy-note">
+          <strong>Privacy-friendly:</strong> this educational tool runs entirely in your browser. It does not use an AI API, send data, store data, or include tracking.
+        </div>
+      </div>
+    </header>
+
+    <main class="awb-main">
+      <section class="awb-intro" aria-labelledby="awb-intro-title">
+        <h3 id="awb-intro-title">From one-off prompts to repeatable workflows</h3>
+        <p>Many people use AI for one-off tasks. The bigger opportunity is turning repeated manual work into structured workflows where AI supports drafting, summarising, checking and organising information while people stay responsible for judgement, approval and safe use of data.</p>
+      </section>
+
+      <section class="awb-layout" aria-label="AI workflow planning tool">
+        <form id="awb-form" class="awb-card awb-form-card" novalidate>
+          <div class="awb-section-heading">
+            <p class="awb-eyebrow">Step 1</p>
+            <h3>Describe your task</h3>
+          </div>
+
+          <div class="awb-form-group">
+            <label for="awb-task">What repetitive workplace task do you want to improve? <span aria-hidden="true">*</span></label>
+            <textarea id="awb-task" rows="4" required placeholder="Example: preparing a weekly status report from project updates"></textarea>
+            <p class="awb-error" id="awb-task-error" role="alert"></p>
+          </div>
+
+          <div class="awb-grid">
+            <div class="awb-form-group">
+              <label for="awb-frequency">How often do you do this task?</label>
+              <select id="awb-frequency">
+                <option>Daily</option>
+                <option>Weekly</option>
+                <option>Monthly</option>
+                <option>Occasionally</option>
+              </select>
+            </div>
+
+            <div class="awb-form-group">
+              <label for="awb-role">What is your role or team?</label>
+              <select id="awb-role">
+                <option>Operations</option>
+                <option>HR</option>
+                <option>Sales</option>
+                <option>Marketing</option>
+                <option>Finance</option>
+                <option>Customer Support</option>
+                <option>Learning and Development</option>
+                <option>Project Management</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="awb-form-group">
+            <label for="awb-tools">What tools are currently involved?</label>
+            <input id="awb-tools" type="text" placeholder="Example: Excel, Outlook, Teams, Google Sheets, CRM">
+          </div>
+
+          <div class="awb-form-group">
+            <label for="awb-input-data">What type of input data or information is used?</label>
+            <input id="awb-input-data" type="text" placeholder="Example: spreadsheet data, emails, meeting notes, reports">
+          </div>
+
+          <div class="awb-form-group">
+            <label for="awb-output">What output do you need?</label>
+            <input id="awb-output" type="text" placeholder="Example: email summary, report, dashboard update, checklist">
+          </div>
+
+          <div class="awb-form-group">
+            <label for="awb-pain-point">What is the most painful or time-consuming part?</label>
+            <textarea id="awb-pain-point" rows="3" placeholder="Example: finding the important updates and rewriting them clearly"></textarea>
+          </div>
+
+          <div class="awb-grid">
+            <div class="awb-form-group">
+              <label for="awb-data-risk">Does the task involve confidential, personal or sensitive data?</label>
+              <select id="awb-data-risk">
+                <option>No or low risk</option>
+                <option>Some internal business data</option>
+                <option>Personal/customer/confidential data</option>
+              </select>
+            </div>
+
+            <div class="awb-form-group">
+              <label for="awb-approval">Does a human need to approve the final output?</label>
+              <select id="awb-approval">
+                <option>Yes</option>
+                <option>No</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="awb-buttons">
+            <button type="submit" class="awb-button awb-button-primary">Generate My AI Workflow Plan</button>
+            <button type="button" id="awb-reset" class="awb-button awb-button-secondary">Reset</button>
+          </div>
+        </form>
+
+        <section id="awb-results" class="awb-card awb-hidden" aria-live="polite" aria-labelledby="awb-results-title">
+          <div class="awb-results-header">
+            <div>
+              <p class="awb-eyebrow">Step 2</p>
+              <h3 id="awb-results-title">Your AI workflow plan</h3>
+            </div>
+            <button type="button" id="awb-print" class="awb-button awb-button-secondary awb-print">Print / Save PDF</button>
+          </div>
+          <div id="awb-results-content"></div>
+        </section>
+      </section>
+
+      <footer class="awb-footer">
+        <p>AI Workflow Builder is an educational planning tool. It supports workflow thinking, but AI outputs should always be reviewed by a person before use.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.getElementById("ai-workflow-builder");
+      var form = root.querySelector("#awb-form");
+      var results = root.querySelector("#awb-results");
+      var resultsContent = root.querySelector("#awb-results-content");
+      var taskError = root.querySelector("#awb-task-error");
+      var resetButton = root.querySelector("#awb-reset");
+      var printButton = root.querySelector("#awb-print");
+
+      var roleExamples = {
+        "Operations": "reporting, spreadsheet consolidation, daily updates and exception checks",
+        "HR": "policy summaries, onboarding checklists and employee communications",
+        "Sales": "lead summaries, follow-up emails and CRM notes",
+        "Marketing": "campaign briefs, content repurposing and performance summaries",
+        "Finance": "variance summaries, invoice checks and reporting notes, with careful handling of sensitive data",
+        "Customer Support": "ticket summarisation, draft responses and escalation notes",
+        "Learning and Development": "learner resources, feedback summaries and training plans",
+        "Project Management": "status reports, risk logs and action tracking",
+        "Other": "summaries, draft communications, checklists and repeatable review steps"
+      };
+
+      var maturityStages = [
+        ["Manual process", "The task is completed by hand each time, with knowledge held in notes, habits or individual experience."],
+        ["AI-assisted task", "AI helps with one part of the work, such as summarising, drafting, checking or reformatting information."],
+        ["Reusable prompt/template", "The team uses a consistent prompt, input structure and output format so results are easier to review and improve."],
+        ["Semi-automated workflow", "Steps are connected with approved tools, templates or workflow software, while a person reviews important outputs."],
+        ["Automated workflow with human review", "Routine steps run with minimal manual effort, but people approve decisions, sensitive outputs and exceptions."]
+      ];
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var data = getFormData();
+
+        if (!data.task.trim()) {
+          taskError.textContent = "Please enter the task you want to improve before generating a plan.";
+          root.querySelector("#awb-task").focus();
+          results.classList.add("awb-hidden");
+          return;
+        }
+
+        taskError.textContent = "";
+        renderResults(data);
+        results.classList.remove("awb-hidden");
+        results.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      resetButton.addEventListener("click", function () {
+        form.reset();
+        taskError.textContent = "";
+        results.classList.add("awb-hidden");
+        resultsContent.textContent = "";
+        root.querySelector("#awb-task").focus();
+      });
+
+      printButton.addEventListener("click", function () {
+        window.print();
+      });
+
+      resultsContent.addEventListener("click", function (event) {
+        if (!event.target.classList.contains("awb-copy")) {
+          return;
+        }
+
+        copyText(event.target.getAttribute("data-prompt") || "", event.target);
+      });
+
+      function getFormData() {
+        return {
+          task: valueOf("#awb-task"),
+          frequency: valueOf("#awb-frequency"),
+          tools: valueOf("#awb-tools"),
+          inputData: valueOf("#awb-input-data"),
+          output: valueOf("#awb-output"),
+          painPoint: valueOf("#awb-pain-point"),
+          dataRisk: valueOf("#awb-data-risk"),
+          approval: valueOf("#awb-approval"),
+          role: valueOf("#awb-role")
+        };
+      }
+
+      function valueOf(selector) {
+        return root.querySelector(selector).value.trim();
+      }
+
+      function renderResults(data) {
+        resultsContent.textContent = "";
+        appendSection("Suitability score", buildSuitability(data), true);
+        appendSection("Current workflow summary", [
+          "Task: " + data.task,
+          "Frequency: " + data.frequency,
+          "Tools involved: " + fallback(data.tools, "not specified"),
+          "Inputs: " + fallback(data.inputData, "not specified"),
+          "Needed output: " + fallback(data.output, "not specified"),
+          "Main pain point: " + fallback(data.painPoint, "not specified")
+        ]);
+        appendSection("AI opportunity summary", buildOpportunity(data));
+        appendSection("Suggested AI-supported workflow", buildWorkflow(data), false, "ol");
+        appendPrompts(data);
+        appendSection("Human review points", buildHumanReview(data));
+        appendPrivacySection(data);
+        appendMaturityPathway();
+        appendSection("Recommended next 3 steps", buildNextSteps(), false, "ol");
+      }
+
+      function buildSuitability(data) {
+        var hasClearOutput = data.output.trim().length > 2;
+        var vagueTask = data.task.trim().length < 12;
+        var highRisk = data.dataRisk === "Personal/customer/confidential data";
+        var repeatedOften = data.frequency === "Daily" || data.frequency === "Weekly";
+        var score = "Low";
+        var explanation = "This looks like a lower suitability task because it may need clearer inputs, clearer outputs or careful judgement before AI is useful.";
+
+        if (repeatedOften && hasClearOutput && !highRisk && !vagueTask) {
+          score = "High";
+          explanation = "This is a strong candidate because it repeats often, has a defined output and does not appear to involve high-risk data.";
+        } else if ((repeatedOften && highRisk && hasClearOutput) || (!repeatedOften && hasClearOutput && !vagueTask)) {
+          score = "Medium";
+          explanation = highRisk
+            ? "This may be useful for AI workflow improvement, but the data risk means you should use approved tools, anonymised examples and human review."
+            : "This may be useful for AI workflow improvement, especially if you start with reusable prompts and templates before automation.";
+        }
+
+        return ["Score: " + score, explanation];
+      }
+
+      function buildOpportunity(data) {
+        var points = [];
+        if (data.frequency === "Daily" || data.frequency === "Weekly") {
+          points.push("Because this task happens " + data.frequency.toLowerCase() + ", it may be a stronger candidate for workflow improvement and time savings.");
+        } else {
+          points.push("Because this task happens " + data.frequency.toLowerCase() + ", start with reusable prompts and templates before considering automation.");
+        }
+
+        points.push("AI is best used here to support repeatable steps such as summarising, drafting, checking, structuring and turning inputs into a consistent " + fallback(data.output, "output") + ".");
+        points.push("For " + data.role + ", relevant examples include " + roleExamples[data.role] + ".");
+        return points.concat(buildToolAdvice(data.tools));
+      }
+
+      function buildToolAdvice(tools) {
+        var text = tools.toLowerCase();
+        var advice = [];
+
+        if (containsAny(text, ["excel", "spreadsheet", "google sheets", "sheets"])) {
+          advice.push("For spreadsheet work, consider standardised templates, Power Query, formulas, and possible automation through Power Automate, Zapier, Make or n8n.");
+        }
+        if (containsAny(text, ["outlook", "email", "gmail"])) {
+          advice.push("For email work, use AI-assisted drafting and summarisation, with human approval before anything is sent.");
+        }
+        if (containsAny(text, ["teams", "meetings", "meeting", "notes"])) {
+          advice.push("For meetings and notes, use AI to summarise discussion points, extract actions and prepare follow-up messages.");
+        }
+        if (!advice.length) {
+          advice.push("Look for the most repeatable part of the task first, then create a standard input format and review checklist.");
+        }
+
+        return advice;
+      }
+
+      function buildWorkflow(data) {
+        return [
+          "Collect the input information in a consistent format: " + fallback(data.inputData, "source notes, files or messages") + ".",
+          "Remove unnecessary details, sensitive information and anything the AI does not need to complete the task.",
+          "Use a reusable prompt to ask AI to create the first version of the " + fallback(data.output, "required output") + ".",
+          "Ask AI to highlight assumptions, risks, missing information and unclear points.",
+          "Review the result against the original information, workplace policy and the intended audience.",
+          "Create the final version, record any changes, and improve the prompt or template for next time."
+        ];
+      }
+
+      function buildHumanReview(data) {
+        var points = [
+          "Check facts, figures, names, dates and any recommendation before using the output.",
+          "Confirm the tone, level of detail and audience fit.",
+          "Review assumptions, missing information and anything the AI says is uncertain."
+        ];
+
+        if (data.approval === "Yes" || data.approval === "Not sure") {
+          points.push("Add a clear human-in-the-loop step before sending, publishing or making decisions.");
+        } else {
+          points.push("Even without formal approval, sample test outputs and schedule periodic review so errors do not become routine.");
+        }
+
+        return points;
+      }
+
+      function appendPrivacySection(data) {
+        var points = [];
+        var isWarning = data.dataRisk === "Personal/customer/confidential data";
+
+        if (isWarning) {
+          points.push("Do not paste personal, customer or confidential data into public AI tools.");
+          points.push("Use anonymised or fictional examples where possible, and use approved enterprise tools for real workplace data.");
+          points.push("Check organisational AI and data policies before using AI in this workflow.");
+          points.push("Keep human review in place for decisions, sensitive communications and exceptions.");
+        } else if (data.dataRisk === "Some internal business data") {
+          points.push("Remove unnecessary internal details before using AI.");
+          points.push("Check workplace AI and data policies, especially if the output may be shared outside your team.");
+          points.push("Review AI outputs before relying on them.");
+        } else {
+          points.push("This appears lower risk, but you should still avoid sharing unnecessary data and review AI outputs carefully.");
+          points.push("Use only the information needed for the task.");
+          points.push("Keep a person responsible for the final output.");
+        }
+
+        appendSection("Data/privacy checklist", points, false, "ul", isWarning);
+      }
+
+      function buildNextSteps() {
+        return [
+          "Write a one-page version of the current process, including inputs, tools, decisions and final output.",
+          "Create one reusable prompt and test it on a safe sample of the task.",
+          "Review the result with a colleague or manager, then decide whether to standardise the template or explore light automation."
+        ];
+      }
+
+      function appendPrompts(data) {
+        var output = fallback(data.output, "workplace output");
+        var prompts = [
+          "Summarise the key points from the following information and highlight anything unusual, missing or unclear.",
+          "Turn this information into a concise " + output + " for a professional audience.",
+          "Identify any assumptions, risks or missing information that a human should check before this is used.",
+          "Draft a clear update message about " + data.task + " using a professional tone, including key points, risks and next steps.",
+          "Create a checklist for completing this workflow consistently each time.",
+          "Review this draft " + output + " and suggest improvements for clarity, accuracy and safe use."
+        ];
+
+        var section = createSection("Recommended prompt examples");
+        var list = document.createElement("div");
+        list.className = "awb-prompt-list";
+
+        prompts.forEach(function (prompt) {
+          var card = document.createElement("div");
+          card.className = "awb-prompt-card";
+          var text = document.createElement("p");
+          text.textContent = prompt;
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "awb-button awb-button-secondary awb-copy";
+          button.textContent = "Copy prompt";
+          button.setAttribute("data-prompt", prompt);
+          var status = document.createElement("span");
+          status.className = "awb-copy-status";
+          status.setAttribute("aria-live", "polite");
+
+          card.appendChild(text);
+          card.appendChild(button);
+          card.appendChild(status);
+          list.appendChild(card);
+        });
+
+        section.appendChild(list);
+        resultsContent.appendChild(section);
+      }
+
+      function appendMaturityPathway() {
+        var section = createSection("Automation maturity pathway");
+
+        maturityStages.forEach(function (stage, index) {
+          var row = document.createElement("div");
+          row.className = "awb-stage";
+          var number = document.createElement("span");
+          number.className = "awb-stage-number";
+          number.textContent = String(index + 1);
+          var copy = document.createElement("div");
+          var title = document.createElement("h4");
+          var description = document.createElement("p");
+          title.textContent = stage[0];
+          description.textContent = stage[1];
+
+          copy.appendChild(title);
+          copy.appendChild(description);
+          row.appendChild(number);
+          row.appendChild(copy);
+          section.appendChild(row);
+        });
+
+        resultsContent.appendChild(section);
+      }
+
+      function appendSection(title, items, isScore, listType, isWarning) {
+        var section = createSection(title);
+
+        if (isWarning) {
+          var warning = document.createElement("p");
+          warning.className = "awb-warning";
+          warning.textContent = "High data risk: use extra care before involving any AI tool.";
+          section.appendChild(warning);
+        }
+
+        if (isScore) {
+          var score = document.createElement("p");
+          score.className = "awb-score";
+          score.textContent = items[0];
+          var explanation = document.createElement("p");
+          explanation.textContent = items[1];
+          section.appendChild(score);
+          section.appendChild(explanation);
+        } else {
+          var list = document.createElement(listType === "ol" ? "ol" : "ul");
+          items.forEach(function (item) {
+            var li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+          });
+          section.appendChild(list);
+        }
+
+        resultsContent.appendChild(section);
+      }
+
+      function createSection(title) {
+        var section = document.createElement("section");
+        section.className = "awb-result-section";
+        var heading = document.createElement("h4");
+        heading.textContent = title;
+        section.appendChild(heading);
+        return section;
+      }
+
+      function containsAny(text, terms) {
+        return terms.some(function (term) {
+          return text.indexOf(term) !== -1;
+        });
+      }
+
+      function fallback(value, fallbackText) {
+        return value && value.trim() ? value.trim() : fallbackText;
+      }
+
+      function copyText(text, button) {
+        var status = button.nextElementSibling;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showCopied(status);
+          }).catch(function () {
+            fallbackCopy(text, status);
+          });
+        } else {
+          fallbackCopy(text, status);
+        }
+      }
+
+      function fallbackCopy(text, status) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          showCopied(status);
+        } catch (error) {
+          status.textContent = "Select and copy manually";
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function showCopied(status) {
+        status.textContent = "Copied";
+        window.setTimeout(function () {
+          status.textContent = "";
+        }, 1800);
+      }
+    })();
+  </script>
+</div>
